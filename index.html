@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#101633" />
+    <meta name="description" content="Four in a Row: drop discs into the grid and line up four before your opponent does. Play the computer on three levels, or a friend on the same screen." />
+    <meta property="og:title" content="Four in a Row" />
+    <meta property="og:description" content="Drop discs and line up four before the computer does. Three levels, or two players." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Four in a Row</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div class="hud" id="hud" hidden>
+      <div class="pill" id="p-mode"><b id="h-mode">Medium</b></div>
+      <div class="pill"><span class="lbl opt">Score</span><b id="h-score">0–0</b></div>
+      <button class="tool" id="undo" type="button">↶ Undo</button>
+      <button class="pill btn-pause" id="pause" type="button" aria-label="Pause">❚❚</button>
+    </div>
+    <div class="turn" id="turn" hidden><i id="turn-dot"></i><span id="turn-text">Your turn</span></div>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Four <span>in a Row</span></h1>
+        <p class="tag">Line up four before your opponent does.</p>
+        <p class="lbl-row">Play against</p>
+        <div class="seg" id="opp">
+          <button class="chip" type="button" data-v="easy" aria-pressed="false">Easy</button>
+          <button class="chip" type="button" data-v="medium" aria-pressed="true">Medium</button>
+          <button class="chip" type="button" data-v="hard" aria-pressed="false">Hard</button>
+          <button class="chip" type="button" data-v="friend" aria-pressed="false">A friend</button>
+        </div>
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li>Take turns dropping a disc into one of the 7 columns. It falls to the lowest empty space.</li>
+          <li>Get <b>four of your discs in a line</b>: across, up and down, or diagonally. If the grid fills up first, it's a draw.</li>
+          <li>Click or tap a column to drop. Keyboard: <b>← →</b> pick a column (or press <b>1</b>–<b>7</b>), <b>Space</b>, <b>Enter</b> or <b>↓</b> drops.</li>
+          <li>You're the <b style="color:#ff6b7d">red</b> discs (with a ring). The first move swaps each game.</li>
+          <li>Against the computer, <b>Undo</b> takes back your last move. Esc or P pauses.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="paused" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="btn primary" id="resume" type="button">Resume</button>
+        <button class="btn" id="restart" type="button">New game</button>
+        <button class="btn" id="quit" type="button">Main menu</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">You win!</h2>
+        <p class="end-score" id="end-score"></p>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Play again</button>
+        <button class="btn" id="end-look" type="button">Look at the board</button>
+        <button class="btn" id="end-secondary" type="button">Menu</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
