@@ -27,6 +27,7 @@ let session = { red: 0, gold: 0 };
 let sel = 3;
 let anim: { c: number; r: number; y: number; vy: number; p: 1 | 2; bounced: boolean } | null = null;
 let thinking = 0;
+let queued = -1;   // a tap made while a disc is still falling (two-player), played when it lands
 let W = 0, H = 0, dpr = 1, S = 60, bx = 0, by = 0, clock = 0, last = performance.now();
 let winT = 0;
 let demo = true, demoT = 0;
@@ -35,7 +36,7 @@ function resize() {
   dpr = Math.min(2, devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr; cv.style.width = `${W}px`; cv.style.height = `${H}px`;
-  S = Math.floor(Math.min((W - 24) / COLS, (H - 150) / (ROWS + 1), 96));
+  S = Math.floor(Math.min((W - 44) / COLS, (H - 150) / (ROWS + 1), 96));
   bx = Math.round(W / 2 - (S * COLS) / 2);
   by = Math.round(64 + S + (H - 64 - 56 - S * (ROWS + 1)) / 2);
 }
@@ -107,9 +108,10 @@ function startDrop(c: number) {
 function landed() {
   const a = anim!; anim = null;
   if (!demo) sfx('land', a.r);
-  if (board.over()) return gameOver();
+  if (board.over()) { queued = -1; return gameOver(); }
   if (demo) return;
   hud();
+  if (queued >= 0) { const c = queued; queued = -1; if (humanTurn() && board.canDrop(c)) { sel = c; startDrop(c); return; } }
   if (vsComputer() && board.turn !== redSide) {
     thinking = window.setTimeout(() => {
       thinking = 0;
@@ -177,7 +179,7 @@ function frame(now: number) {
 
 // ---------- states ----------
 function newGame() {
-  clearTimeout(thinking); thinking = 0; anim = null; demo = false;
+  clearTimeout(thinking); thinking = 0; anim = null; demo = false; queued = -1;
   board = new Board();
   redSide = redStarts ? 1 : 2;   // player 1 always moves first
   redStarts = !redStarts;
@@ -247,9 +249,10 @@ cv.addEventListener('pointermove', e => { if (state !== 'play') return; const c 
 cv.addEventListener('pointerdown', e => {
   unlock();
   if (state === 'look') { e.preventDefault(); state = 'end'; show('end'); return; }
-  if (!humanTurn()) return;
   const c = colAt(e.clientX);
   if (c < 0 || c >= COLS) return;
+  if (state === 'play' && anim && !vsComputer() && !board.over()) { queued = c; return; }
+  if (!humanTurn()) return;
   sel = c; startDrop(c);
 });
 addEventListener('keydown', e => {

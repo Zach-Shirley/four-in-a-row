@@ -1,6 +1,6 @@
 # Four in a Row
 
-**Status: Finished (v1.0, December 2026).** Playable on desktop and phones, installable, plays offline.
+**Status: Finished (v1.1, December 2026).** Playable on desktop and phones, installable, plays offline.
 
 A connect-four style game. Take turns dropping discs into a 7×6 grid, and be first to line up four. Play the computer on Easy, Medium or Hard, or a friend on the same screen.
 
@@ -60,7 +60,8 @@ All music and sound effects are synthesised in code with Web Audio (`src/audio.t
   - a two-player game by touch;
   - the service worker registers;
   - no console errors.
-- Not tested: real phones and how the music sounds on phone speakers.
+- A separate AI play-test of the live game played Easy and Hard and two-player games on a phone, and checked undo, pause and the end screen. It found no crashes, double moves or moves during pause. Fixed in v1.1: in two-player games, a tap made while the last disc is still falling is now remembered and played when it lands (it used to be dropped), and the board keeps a margin on narrow phones.
+- Not tested: real phones, how the music sounds on phone speakers, and a draw in real play.
 
 ## Known limitations
 
