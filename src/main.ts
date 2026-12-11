@@ -85,7 +85,7 @@ function draw() {
   g.restore();
   g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2; g.beginPath(); roundRect(bx - 10, by - 10, S * COLS + 20, S * ROWS + 20, 18); g.stroke();
   // feet
-  g.fillStyle = '#2c46b8'; g.fillRect(bx - 22, by + S * ROWS + 6, 16, 22); g.fillRect(bx + S * COLS + 6, by + S * ROWS + 6, 16, 22);
+  g.fillStyle = '#2c46b8'; g.beginPath(); roundRect(bx + S * 0.3, by + S * ROWS + 6, S * 0.5, 20, 6); roundRect(bx + S * (COLS - 0.8), by + S * ROWS + 6, S * 0.5, 20, 6); g.fill();
   // winning line
   if (board.winner && !anim) {
     const pulse = 0.5 + 0.5 * Math.sin(winT * 6);
